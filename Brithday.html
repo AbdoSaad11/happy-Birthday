@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Mariem 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:        #f4a7c3;
+      --blush:       #fde0ec;
+      --magenta:     #d63384;
+      --plum:        #7b2d5e;
+      --lavender:    #c8a8e9;
+      --lilac:       #ede3f8;
+      --gold:        #f8d57e;
+      --white:       #fff;
+      --soft-white:  rgba(255,255,255,0.85);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    /* ── BACKGROUND ── */
+    body {
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', serif;
+      background:
+        radial-gradient(ellipse at 10% 0%,   #f9c5e2 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 10%,  #d4a8f0 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, #fbb6c8 0%, transparent 60%),
+        linear-gradient(160deg, #fce8f3 0%, #e8d5f5 40%, #fcd9ec 80%, #f0d6f5 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── CONFETTI ── */
+    .confetti-wrap {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .c {
+      position: absolute; top: -30px;
+      width: 10px; height: 14px;
+      border-radius: 2px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0)    rotate(0deg)   scaleX(1); }
+      50%  { transform: translateY(50vh) rotate(180deg) scaleX(-1);}
+      100% { transform: translateY(110vh) rotate(360deg) scaleX(1); opacity:0; }
+    }
+    /* 30 confetti pieces */
+    .c:nth-child(1)  { left:3%;   width:8px;  height:12px; background:#f4a7c3; animation-duration:6.2s; animation-delay:0s; }
+    .c:nth-child(2)  { left:8%;   width:12px; height:16px; background:#c8a8e9; animation-duration:7.1s; animation-delay:0.4s; }
+    .c:nth-child(3)  { left:14%;  width:9px;  height:13px; background:#f8d57e; animation-duration:5.8s; animation-delay:1.1s; }
+    .c:nth-child(4)  { left:19%;  width:11px; height:15px; background:#f4a7c3; animation-duration:8.3s; animation-delay:0.7s; }
+    .c:nth-child(5)  { left:25%;  width:8px;  height:11px; background:#d4a8f0; animation-duration:6.9s; animation-delay:1.5s; }
+    .c:nth-child(6)  { left:31%;  width:13px; height:17px; background:#f8d57e; animation-duration:7.4s; animation-delay:0.2s; }
+    .c:nth-child(7)  { left:37%;  width:9px;  height:13px; background:#fbb6c8; animation-duration:5.5s; animation-delay:2.0s; }
+    .c:nth-child(8)  { left:42%;  width:10px; height:14px; background:#c8a8e9; animation-duration:8.1s; animation-delay:0.9s; }
+    .c:nth-child(9)  { left:48%;  width:12px; height:16px; background:#f4a7c3; animation-duration:6.6s; animation-delay:1.8s; }
+    .c:nth-child(10) { left:54%;  width:8px;  height:12px; background:#f8d57e; animation-duration:7.2s; animation-delay:0.3s; }
+    .c:nth-child(11) { left:59%;  width:11px; height:15px; background:#d63384; animation-duration:5.9s; animation-delay:1.3s; }
+    .c:nth-child(12) { left:65%;  width:9px;  height:13px; background:#c8a8e9; animation-duration:8.5s; animation-delay:2.2s; }
+    .c:nth-child(13) { left:71%;  width:13px; height:17px; background:#f4a7c3; animation-duration:6.3s; animation-delay:0.6s; }
+    .c:nth-child(14) { left:76%;  width:10px; height:14px; background:#f8d57e; animation-duration:7.7s; animation-delay:1.7s; }
+    .c:nth-child(15) { left:82%;  width:8px;  height:12px; background:#fbb6c8; animation-duration:5.4s; animation-delay:0.1s; }
+    .c:nth-child(16) { left:87%;  width:12px; height:16px; background:#d4a8f0; animation-duration:8.0s; animation-delay:2.5s; }
+    .c:nth-child(17) { left:92%;  width:9px;  height:13px; background:#f4a7c3; animation-duration:6.7s; animation-delay:1.0s; }
+    .c:nth-child(18) { left:97%;  width:11px; height:15px; background:#f8d57e; animation-duration:7.5s; animation-delay:1.4s; }
+    .c:nth-child(19) { left:5%;   width:7px;  height:10px; background:#c8a8e9; animation-duration:9.0s; animation-delay:3.0s; }
+    .c:nth-child(20) { left:22%;  width:10px; height:14px; background:#fbb6c8; animation-duration:6.1s; animation-delay:2.8s; }
+    .c:nth-child(21) { left:33%;  width:8px;  height:12px; background:#f8d57e; animation-duration:7.8s; animation-delay:3.5s; }
+    .c:nth-child(22) { left:45%;  width:12px; height:16px; background:#d63384; animation-duration:5.6s; animation-delay:0.5s; }
+    .c:nth-child(23) { left:57%;  width:9px;  height:13px; background:#f4a7c3; animation-duration:8.4s; animation-delay:2.0s; }
+    .c:nth-child(24) { left:68%;  width:11px; height:15px; background:#c8a8e9; animation-duration:6.5s; animation-delay:1.2s; }
+    .c:nth-child(25) { left:79%;  width:8px;  height:12px; background:#f8d57e; animation-duration:7.3s; animation-delay:3.2s; }
+    .c:nth-child(26) { left:89%;  width:13px; height:17px; background:#fbb6c8; animation-duration:5.7s; animation-delay:0.8s; }
+    .c:nth-child(27) { left:16%;  width:10px; height:14px; background:#d4a8f0; animation-duration:8.2s; animation-delay:2.7s; }
+    .c:nth-child(28) { left:40%;  width:9px;  height:13px; background:#f4a7c3; animation-duration:6.8s; animation-delay:1.6s; }
+    .c:nth-child(29) { left:62%;  width:11px; height:15px; background:#f8d57e; animation-duration:7.0s; animation-delay:3.8s; }
+    .c:nth-child(30) { left:95%;  width:8px;  height:12px; background:#c8a8e9; animation-duration:8.8s; animation-delay:4.0s; }
+
+    /* ── FLOATING EMOJIS ── */
+    .floaters {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .floater {
+      position: absolute;
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
+      animation: float-up ease-in-out infinite alternate;
+      opacity: 0.75;
+      filter: drop-shadow(0 0 6px rgba(214,51,132,0.3));
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(0)   rotate(-8deg) scale(1); }
+      100% { transform: translateY(-28px) rotate(8deg)  scale(1.12); }
+    }
+    .floater:nth-child(1)  { left:5%;  top:12%; animation-duration:3.2s; animation-delay:0s; }
+    .floater:nth-child(2)  { left:12%; top:65%; animation-duration:4.1s; animation-delay:0.6s; }
+    .floater:nth-child(3)  { left:88%; top:8%;  animation-duration:3.6s; animation-delay:1.2s; }
+    .floater:nth-child(4)  { left:92%; top:55%; animation-duration:2.9s; animation-delay:0.3s; }
+    .floater:nth-child(5)  { left:50%; top:5%;  animation-duration:4.4s; animation-delay:0.9s; }
+    .floater:nth-child(6)  { left:72%; top:80%; animation-duration:3.8s; animation-delay:1.5s; }
+    .floater:nth-child(7)  { left:22%; top:85%; animation-duration:3.1s; animation-delay:0.4s; }
+    .floater:nth-child(8)  { left:38%; top:72%; animation-duration:4.7s; animation-delay:2.1s; }
+    .floater:nth-child(9)  { left:78%; top:30%; animation-duration:3.4s; animation-delay:1.0s; }
+    .floater:nth-child(10) { left:3%;  top:45%; animation-duration:5.0s; animation-delay:0.7s; }
+    .floater:nth-child(11) { left:60%; top:90%; animation-duration:3.3s; animation-delay:1.8s; }
+    .floater:nth-child(12) { left:45%; top:92%; animation-duration:4.2s; animation-delay:0.2s; }
+
+    /* ── LAYOUT ── */
+    main {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 100vh;
+      padding: 3rem 1.5rem 2rem;
+      gap: 2.5rem;
+    }
+
+    /* ── HERO TITLE ── */
+    .hero {
+      text-align: center;
+      animation: fade-down 1s ease both;
+    }
+    @keyframes fade-down {
+      from { opacity: 0; transform: translateY(-40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #c2185b 0%, #8e24aa 40%, #d63384 70%, #f06292 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 18px rgba(214,51,132,0.25));
+      animation: shimmer 4s linear infinite, bounce-title 2.4s ease-in-out infinite alternate;
+      background-size: 200% auto;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+    @keyframes bounce-title {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+    .hero p.tagline {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      font-style: italic;
+      color: var(--plum);
+      max-width: 600px;
+      margin-inline: auto;
+      line-height: 1.7;
+      animation: fade-up 1.2s ease 0.4s both;
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CARD ── */
+    .card {
+      position: relative;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.75);
+      border-radius: 2rem;
+      padding: clamp(1.8rem, 5vw, 3.5rem) clamp(1.5rem, 6vw, 4rem);
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      box-shadow:
+        0 8px 40px rgba(214,51,132,0.18),
+        0 0 0 1px rgba(200,168,233,0.4),
+        inset 0 0 60px rgba(255,255,255,0.35);
+      animation: glow-pulse 3s ease-in-out infinite, fade-up 1.4s ease 0.2s both;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow:
+        0 20px 60px rgba(214,51,132,0.28),
+        0 0 0 2px rgba(200,168,233,0.5),
+        inset 0 0 80px rgba(255,255,255,0.4);
+    }
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 8px 40px rgba(214,51,132,0.18), 0 0 0 1px rgba(200,168,233,0.4), inset 0 0 60px rgba(255,255,255,0.35); }
+      50%       { box-shadow: 0 8px 60px rgba(214,51,132,0.35), 0 0 0 2px rgba(200,168,233,0.6), inset 0 0 80px rgba(255,255,255,0.45); }
+    }
+
+    /* ribbon top */
+    .card::before {
+      content: '';
+      position: absolute; top: -1px; left: 10%; right: 10%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #d63384, #c8a8e9, #f4a7c3, #d63384, transparent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* sparkle corners */
+    .card .spark {
+      position: absolute;
+      font-size: 1.3rem;
+      animation: spin-spark 3s linear infinite;
+    }
+    @keyframes spin-spark {
+      0%   { transform: rotate(0deg)   scale(1);    opacity: 0.6; }
+      50%  { transform: rotate(180deg) scale(1.4);  opacity: 1; }
+      100% { transform: rotate(360deg) scale(1);    opacity: 0.6; }
+    }
+    .card .spark:nth-child(1) { top: -14px; left: -12px; animation-delay: 0s; }
+    .card .spark:nth-child(2) { top: -14px; right: -12px; animation-delay: 0.8s; }
+    .card .spark:nth-child(3) { bottom: -14px; left: -12px; animation-delay: 1.6s; }
+    .card .spark:nth-child(4) { bottom: -14px; right: -12px; animation-delay: 2.4s; }
+
+    .card .cake-icon {
+      font-size: clamp(3rem, 8vw, 5rem);
+      display: block;
+      margin-bottom: 1rem;
+      animation: bounce-cake 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes bounce-cake {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-12px) scale(1.08); }
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 900;
+      color: var(--plum);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+    .card h2 span {
+      color: var(--magenta);
+      font-style: italic;
+    }
+
+    .card .divider {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin: 1rem 0;
+      color: var(--rose);
+    }
+    .card .divider::before,
+    .card .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    }
+
+    .card p.message {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: #6b3370;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+    .card p.message em {
+      color: var(--magenta);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    /* ── BADGES / WISHES ── */
+    .badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+    .badge {
+      background: linear-gradient(135deg, rgba(244,167,195,0.3), rgba(200,168,233,0.3));
+      border: 1px solid rgba(214,51,132,0.25);
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.95rem;
+      color: var(--plum);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      transition: all 0.3s ease;
+      cursor: default;
+      white-space: nowrap;
+    }
+    .badge:hover {
+      background: linear-gradient(135deg, rgba(214,51,132,0.18), rgba(200,168,233,0.35));
+      border-color: rgba(214,51,132,0.5);
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 6px 20px rgba(214,51,132,0.2);
+    }
+
+    /* ── STARS ROW ── */
+    .stars {
+      display: flex; gap: 0.6rem; justify-content: center; margin-top: 1.4rem;
+    }
+    .stars span {
+      font-size: 1.4rem;
+      animation: star-pop 2s ease-in-out infinite;
+    }
+    .stars span:nth-child(1) { animation-delay: 0s; }
+    .stars span:nth-child(2) { animation-delay: 0.25s; }
+    .stars span:nth-child(3) { animation-delay: 0.5s; }
+    .stars span:nth-child(4) { animation-delay: 0.75s; }
+    .stars span:nth-child(5) { animation-delay: 1s; }
+    @keyframes star-pop {
+      0%, 100% { transform: scale(1);   opacity: 0.7; }
+      50%       { transform: scale(1.5); opacity: 1; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 1.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--plum);
+      opacity: 0.85;
+      animation: fade-up 1.6s ease 0.8s both;
+    }
+    footer span {
+      display: inline-block;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      color: #d63384;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%  { transform: scale(1.35); }
+      28%  { transform: scale(1); }
+      42%  { transform: scale(1.2); }
+      70%  { transform: scale(1); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 500px) {
+      .floater { font-size: 1.2rem; }
+      .badges  { gap: 0.5rem; }
+      .badge   { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONFETTI -->
+  <div class="confetti-wrap" aria-hidden="true">
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+  </div>
+
+  <!-- FLOATING EMOJIS -->
+  <div class="floaters" aria-hidden="true">
+    <div class="floater">🎂</div>
+    <div class="floater">🎉</div>
+    <div class="floater">🎈</div>
+    <div class="floater">💖</div>
+    <div class="floater">🌸</div>
+    <div class="floater">✨</div>
+    <div class="floater">⭐</div>
+    <div class="floater">🎀</div>
+    <div class="floater">💝</div>
+    <div class="floater">🌷</div>
+    <div class="floater">🎊</div>
+    <div class="floater">💫</div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <h1>🎉 Happy Birthday Mariem 🎂💖</h1>
+      <p class="tagline">
+        Keep shining, keep dreaming, and never stop believing in yourself.<br>
+        The best chapters of your story are still ahead. ✨💕
+      </p>
+    </section>
+
+    <!-- CARD -->
+    <article class="card" role="region" aria-label="Birthday Card">
+      <!-- sparkle corners -->
+      <span class="spark" aria-hidden="true">✨</span>
+      <span class="spark" aria-hidden="true">🌟</span>
+      <span class="spark" aria-hidden="true">💫</span>
+      <span class="spark" aria-hidden="true">⭐</span>
+
+      <span class="cake-icon" aria-hidden="true">🎂</span>
+
+      <h2>To the wonderful <span>Mariem</span></h2>
+
+      <div class="divider" aria-hidden="true">🌸</div>
+
+      <p class="message">
+        Wishing you <em>endless happiness</em>, success, good health,
+        and unforgettable memories.<br>
+        May this year bring you closer to <em>all your dreams</em>. 🌷💝
+      </p>
+
+      <div class="badges">
+        <div class="badge">🌟 Happiness</div>
+        <div class="badge">🚀 Success</div>
+        <div class="badge">💪 Good Health</div>
+        <div class="badge">🌈 Adventure</div>
+        <div class="badge">💖 Love</div>
+        <div class="badge">🎯 Dreams</div>
+      </div>
+
+      <div class="stars" aria-hidden="true">
+        <span>⭐</span><span>🌟</span><span>💫</span><span>🌟</span><span>⭐</span>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    Made with <span aria-label="love">❤️</span> for Mariem
+  </footer>
+
+</body>
+</html>
